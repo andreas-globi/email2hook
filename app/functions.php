@@ -194,8 +194,8 @@ function reserveFile($app_name) {
 		}
 		// if it's an old error we should wait
 		if ( shouldWait($filename) ) {
-			// no point trying more - all other files will be even older
-			return false;
+			// skip it - a file further down may be ready (backoff depends on error count, not order)
+			continue;
 		}
 		// if it's not a lock file and there is no lock file create one
 		touch($filename.".lock");
