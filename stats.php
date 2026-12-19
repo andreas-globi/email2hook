@@ -19,6 +19,7 @@ function stats() {
 		$row["age"] = 0;
 		$row["err"] = 0;
 		$row["old"] = 0;
+		$row["dead"] = sizeof(getDead($name));
 		$row["graph"] = "";
 		if ( sizeof($queue) > 0 ) {
 			$row["age"] = 0;

@@ -8,6 +8,7 @@
 // - domains = an array of email catch domains (can include * wildcard)
 // - url     = the http end-point to post to
 // - count   = number of daemons to run
+// - dead_after = (optional) failures before a file is moved to ~/mail-dead/{name}/ (default 81 = ~3 days)
 
 $config = [
 	

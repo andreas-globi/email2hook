@@ -12,6 +12,8 @@ Easily set up an Ubuntu server as a mailsink that receives inbound email and POS
  - Postfix virtual config files stored in `/etc/email2hook/vdomains` and `/etc/email2hook/vmailbox` (owned by root:postfix with 644 permissions)
  - Postfix mailbox files are default `{timestamp}.{idnumber}.{hostname}`
  - Failed mailbox files are named `xerr{timestamp}.{error_count}.{original_timestamp}.{idnumber}.{hostname}` - this ensures failures go to the bottom of the queue
+ - After `dead_after` failures (default 81, about 3 days of retries) a file is moved to `/home/{USERNAME}/mail-dead/{name}/` so it can't sit in the queue forever. `stats.php` shows the count in the `dead` column
+ - To retry a dead file, strip the `xerr{timestamp}.{error_count}.` prefix so it starts fresh: `cd ~/mail-dead/{name} && for f in xerr*; do mv "$f" ~/mail/{name}/new/$(echo "$f" | cut -d. -f3-); done`
 
 ## Requirements
 

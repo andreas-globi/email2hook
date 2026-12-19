@@ -31,9 +31,12 @@ while ( true ) {
 			// success - remove file
 			@unlink($filename);
 		} else {
-			// failure - rename to end of queue
+			// failure - rename to end of queue, or dead letter if it failed too often
 			$newname = pushRename($filename);
 			rename($filename, $newname);
+			if ( errCount($newname) >= deadAfter($app) ) {
+				deadLetter($app_name, $newname);
+			}
 		}
 		unReserve($filename);
 	}

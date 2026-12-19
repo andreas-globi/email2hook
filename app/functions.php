@@ -32,6 +32,52 @@ function maildir() {
 }
 
 
+// return the dead letter dir (files that failed too often)
+// --------------------
+function deaddir() {
+	return "/home/".$GLOBALS['me']."/mail-dead";
+}
+
+
+// failures before a file is moved to the dead letter dir (per app: "dead_after")
+// failure n (n > 8) happens ~(n-9) hours after arrival, so 81 = ~3 days
+// --------------------
+function deadAfter($app) {
+	return isset($app['dead_after']) ? intval($app['dead_after']) : 81;
+}
+
+
+// get error count from an xerr file name (0 if not an error file)
+// --------------------
+function errCount($filename) {
+	$name = basename($filename);
+	if ( substr($name, 0, 4) != "xerr" ) return 0;
+	return intval(explode(".", $name)[1]);
+}
+
+
+// move a file that failed too often out of the queue
+// --------------------
+function deadLetter($app_name, $filename) {
+	$dir = deaddir()."/".$app_name;
+	if ( ! file_exists($dir) ) {
+		mkdir($dir, 0700, true);
+	}
+	$newname = $dir."/".basename($filename);
+	rename($filename, $newname);
+	error_log("ERROR dead letter ".$newname);
+}
+
+
+// get all files in an app's dead letter dir
+// --------------------
+function getDead($app_name) {
+	$directory = deaddir()."/".$app_name;
+	if ( ! file_exists($directory) ) return [];
+	return array_values(array_diff(scandir($directory), array('..', '.')));
+}
+
+
 // get all files in an app's queue
 // --------------------
 function getQueue($app_name) {
