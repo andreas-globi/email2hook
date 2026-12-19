@@ -50,7 +50,7 @@ Although most ESP's offer inbound email parsing, most charge for this, and it cr
 
 This simple Postfix PHP daemon setup can handle all your incoming email for a super low price (a basic 2GB Digital Ocean droplet can easily handle many thousands of emails per day). It handles wildcard subdomains, and removes all reliance on outside parties.
 
-We use it for [InfoLobby](https://infolobby.com), [GlobiMail for Podio](https://globimail.com), [ProcFu](https://procfu.com), and other products in production.
+We use it for [InfoLobby](https://infolobby.com), [GlobiMail for Podio](https://globimail.com), [ProcFu](https://procfu.com), and other products in production, handling tens of thousands of emails every day.
 
 ### Resilliency
 
